@@ -13,16 +13,17 @@
 
 ## B0 · 普通 DiffMean 基线
 
-参照 [CLaS-Bench 论文](https://aclanthology.org/2026.findings-acl.1086/)及其[代码](https://github.com/d-gurgurov/CLaS-Bench)的方向计算、干预层和强度设置。在源语和目标语的平均激活之间求差，并在生成时沿单位方向施加固定幅度：`d = μ_target − μ_source`，`v = d / (||d||₂ + 1e−8)`，每个处理位置加 `α × v`。本实验使用 FLORES-200 提取向量，语料与论文的 CulturaX 不同。
+参照 [CLaS-Bench 论文](https://aclanthology.org/2026.findings-acl.1086/)及其[代码](https://github.com/d-gurgurov/CLaS-Bench)设置 DiffMean。语言向量使用 FLORES-200 提取；原论文使用 CulturaX。
 
-| 项目 | 固定设置 |
+| 关键参数 | 设置 |
 | --- | --- |
-| 模型 | `meta-llama/Llama-3.1-8B-Instruct`，revision `0e9e39f249a16976918f6564b8830bc894c89659`，冻结权重 |
-| 提取数据 | 原版 FLORES-200 `devtest`，10 种语言各 1,012 句；单 BOS、最多 255 正文 token、无 EOS；无句子截断 |
-| 激活提取 | Transformers 4.55.2、BF16/SDPA；第 **20 号层**（从 0 开始）的完整输出；所有真实输入 token（含 BOS）以 FP32 累加后除以 token 数 |
-| 干预位置与强度 | 同一层；`α=5`；覆盖输入预填充（含分块）和逐 token 解码中的真实位置 |
-| 生成 | vLLM 0.10.1 V1、BF16、eager；使用原生聊天模板，无目标语言提示；`temperature=0`、`seed=0`；最多生成 1024 token，上下文 4096；`max_num_seqs=4`、`max_num_batched_tokens=8192`；关闭前缀缓存，开启分块预填充 |
-| 评测 | 冻结 [CLaS 评测代码](https://github.com/d-gurgurov/CLaS-SemEval-2027/blob/65a43da900bb18a1d078f9c39b19b0a056cf944e/evaluate.py)：fastText 语言识别；Qwen3-8B（revision `b968826d9c46dd6066d109eabc6255188de91218`，关闭思考）评分 OR、LQ |
+| 干预方向 | `d = μ目标 − μ源`，再做 L2 归一化：`v = d / (norm₂(d) + 1e−8)` |
+| 干预强度 | `α = 5`；向每个干预位置的激活加上 `5 × v` |
+| 干预层 | 第 20 号 Transformer 层（从 0 开始），在该层的输出上提取和注入 |
+| 干预位置 | 预填充和解码阶段的所有真实 token 位置 |
+| 语言均值 | FLORES-200 `devtest`，10 种语言各 1,012 句；每句单 BOS、最多 255 个正文 token；对全部真实 token（含 BOS）的激活取均值 |
+| 生成设置 | vLLM / BF16，冻结模型权重；使用原生聊天模板，不加目标语言提示；`temperature=0`、`seed=0`，最多生成 1,024 token |
+| 评测 | 按 [CLaS 评测代码](core/t1_full20/evaluator.py)计分：fastText 判断目标语言是否命中，Qwen3-8B 评估回答相关性和语言质量 |
 
 | 评测范围 | 目标语言命中 | LFS | OR | LQ | LSS |
 | --- | ---: | ---: | ---: | ---: | ---: |
