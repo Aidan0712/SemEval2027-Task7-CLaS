@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.env
+.env.*
+*.pt
+*.safetensors
+*.log
+*.tar.gz
+/models/
+/runs/
+/data/
