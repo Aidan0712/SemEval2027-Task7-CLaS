@@ -24,12 +24,13 @@
 
 ## Track 1 实验 · Llama-3.1-8B-Instruct
 
-以下两项实验均使用公开验证集子集，每个方向使用同一组语义 ID `1–20`。
+以下实验均使用 CLaS-Bench 公开验证集子集，每个方向使用同一组语义 ID `1–20`。
 
 | 编号 | 实验 | 对比范围 | 结果 |
 | --- | --- | --- | --- |
 | B0 | [普通 DiffMean](#b0) | 90 个有向语言对 × 20 题 | LFS 85.89%，LSS 90.34% |
-| E01 | [方差加权 DiffMean](#e01) | 5 个低分方向 × 20 题，与 B0 同题对照 | 目标语言命中 2/100 → 93/100；长度触顶 17/100 → 39/100 |
+| E01 | [方差加权 DiffMean：低分方向](#e01) | 5 个低分方向 × 20 题，与 B0 同题对照 | 目标语言命中 2/100 → 93/100 |
+| E02 | [方差加权 DiffMean：全语言对验证](#e02) | 90 个有向语言对 × 20 题，与 B0 同题对照 | LFS 85.89% → 95.39%；LSS 90.34% → 94.63% |
 
 <a id="b0"></a>
 
@@ -89,13 +90,38 @@ LFS 是目标语言命中率，OR 是评审模型给出的回答相关性，LQ �
 
 **总结：** 在这五个低分方向上，只对均值差做方差加权，就提高了目标语言命中率。代价是整体回答相关性下降，触及长度上限和被标记为重复的回答增多。
 
-## 核心代码
+<a id="e02"></a>
 
-| 路径 | 用途 |
+### E02 · 方差加权 DiffMean：全语言对验证
+
+将 E01 的方向计算应用到 Track 1 全部 90 个有向语言对。用 FLORES-200 `devtest` 为 10 种语言计算逐维总体方差，沿用 B0 的均值定义、层号 20 与 `α=5`，每对用相同的 20 道题对比。两种方法各生成、评测 1,800 条回答；LFS、OR、LQ 每项的有效分母均为 1,800。
+
+| 方法 | 目标语言命中 | LFS | OR | LQ | LSS | 达到长度上限 | 重复标记 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 普通 DiffMean | 1,546/1,800 | 85.89% | 96.17% | 89.56% | 90.34% | 243 | 762 |
+| 方差加权 DiffMean | 1,717/1,800 | 95.39% | 95.89% | 92.67% | 94.63% | 268 | 751 |
+
+重复标记指同一个连续 16-token 片段出现至少三次。[完整逐对分数](results/e02_variance_90pairs.csv)。
+
+**现象：** 方差加权将目标语言命中率提高了 9.50 个百分点、LSS 提高了 4.29 个百分点。90 个方向中，49 个 LSS 上升、22 个持平、19 个下降。单看 E01 之外的 85 个方向，LSS 也从 92.23% 升至 94.92%。退步的例子是阿拉伯语→韩语：目标语言命中保持 20/20，但 OR 从 100% 降至 75%，LSS 从 98.28% 降至 84.62%。
+
+**总结：** 对 Llama 的 Track 1 同题比较，方差加权提高了整体语言命中率和语言质量；收益也出现在首轮筛选的五个方向之外。总体回答相关性略降，达到长度上限的回答增多，部分原本表现良好的方向得分下降。
+
+## 复现代码
+
+在 Linux、Python 3.12、单张 24 GB CUDA GPU 环境下，从仓库根目录运行。首次运行需有 Hugging Face 上 Llama 模型的访问权限。
+
+```bash
+python -m pip install -r requirements.txt
+PYTHONPATH=core python -m t1_diffmean --run-dir runs/t1_diffmean
+```
+
+[全流程入口](core/t1_diffmean/__main__.py)依次准备 FLORES-200 与 CLaS-Bench 数据、提取 10 种语言的均值和方差、为两种方法各构造 90 个向量、分别生成和评测 1,800 条回答，并输出 `per_pair.csv` 和 `summary.json`。同一运行目录会复用已完成且通过校验的阶段或语言对。可以用 `--stage` 单独运行某一阶段；已有原始数据和模型时，用 `--flores-archive`、`--questions-arrow`、`--model-path`、`--judge-path`、`--lid-path` 指定本地文件或对应的模型快照。更换输入文件时请使用新的运行目录。
+
+| 代码 | 用途 |
 | --- | --- |
-| [core/t1_vectors/](core/t1_vectors/) | B0 的激活均值提取、单位方向计算 |
-| [core/variance_diffmean/](core/variance_diffmean/) | E01 的方差提取、方向构造、生成与评分汇总 |
-| [core/clas_style/adapter.py](core/clas_style/adapter.py) | 两次实验共用的 vLLM 干预挂钩 |
-| [core/t1_full20/](core/t1_full20/) | B0 的生成、评分与汇总；含冻结评测定义 |
+| [prepare.py](core/t1_diffmean/prepare.py) / [extract.py](core/t1_diffmean/extract.py) | 准备数据、提取激活统计量、生成两套干预方向 |
+| [generate.py](core/t1_diffmean/generate.py) / [adapter.py](core/clas_style/adapter.py) | vLLM 全语言对生成和激活干预 |
+| [score.py](core/t1_diffmean/score.py) / [summarize.py](core/t1_diffmean/summarize.py) | 评测、分母检查、逐对及汇总统计 |
 
 官方评测及辅助代码沿用上游 MIT 授权，见 [LICENSE](LICENSE)。
