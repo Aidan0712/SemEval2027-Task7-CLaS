@@ -47,7 +47,7 @@
 | 干预位置 | 预填充和解码阶段的所有真实 token 位置 |
 | 语言均值 | FLORES-200 `devtest`（原论文使用 CulturaX），10 种语言各 1,012 句；每句单 BOS、最多 255 个正文 token；对全部真实 token（含 BOS）的激活取均值 |
 | 生成设置 | vLLM / BF16，冻结模型权重；使用原生聊天模板，不加目标语言提示；`temperature=0`、`seed=0`，最多生成 1,024 token |
-| 评测 | 按 [CLaS 评测代码](core/track1_llama/baseline/evaluator.py)计分：fastText 判断目标语言是否命中，Qwen3-8B 评估回答相关性和语言质量 |
+| 评测 | 按 [CLaS 评测代码](core/clas/track1/evaluator.py)计分：fastText 判断目标语言是否命中，Qwen3-8B 评估回答相关性和语言质量 |
 
 **实验结果**
 
@@ -263,7 +263,29 @@ LFS 是目标语言命中率，OR 是评审模型给出的回答相关性，LQ �
 
 **总结：** 原始范数版在本轮 90 对公开验证题上更稳定地切换到目标语，因此采用它作为后续 Tiny Track 1 干预实验的 **Baseline0**。
 
-[运行清单](results/recent_runs.json) · [Tiny 注入代码](core/track1_tiny/adapter.py)
+[运行清单](results/recent_runs.json) · [Tiny 注入代码](core/track1_tiny/Pilot01/adapter.py)
+
+## 运行实验
+
+| 模型 | 实验目录 | 本轮的主要变化 |
+| --- | --- | --- |
+| Llama | [Baseline0](core/track1_llama/Baseline0/) | 全 token 语言均值、普通 DiffMean 和 Llama 注入 |
+| Llama | [Experiment01](core/track1_llama/Experiment01/) | FP64 逐维方差提取和方差加权方向 |
+| Llama | [Experiment02](core/track1_llama/Experiment02/) | 沿用 Experiment01 的算法；历史实验扩展到 90 对 |
+| Tiny | [Pilot01](core/track1_tiny/Pilot01/) | Tiny 模型配置和 Cohere 注入，沿用普通 DiffMean |
+| Tiny | [Pilot02](core/track1_tiny/Pilot02/) | 分别改变提取和注入的层号、固定干预强度 |
+| Tiny | [Pilot03](core/track1_tiny/Pilot03/) | 比较固定 α=10 和原始范数，复用 Baseline0 的原始范数模块 |
+| Tiny | [Baseline0](core/track1_tiny/Baseline0/) | 完整原始范数向量计算，与固定 α=5 对照 |
+
+数据准备、生成、fastText 和 Qwen 评测与汇总均在 [共享流程](core/clas/track1/) 中。每个实验都运行全部 **90 个有向语言对，每对 20 题**，每个对照组均重新生成和评测。上文实验表仍按实际跑过的范围记录历史结果。
+
+安装 `requirements.txt` 中的依赖后，在仓库根目录运行（Linux GPU 环境）：
+
+```bash
+python core/run_track1.py tiny/Baseline0 --run-dir runs/tiny-baseline0
+```
+
+运行其他实验时，将 `tiny/Baseline0` 换成对应的模型和实验编号（如 `llama/Experiment02`），并使用独立的输出目录。可用 `--stage` 单独运行 `prepare`、`extract`、`generate`、`score` 或 `summarize`；用 `--help` 查看本地模型和数据文件选项。汇总会输出 `per_pair.csv` 和 `summary.json`。
 
 <a id="task-overview"></a>
 
