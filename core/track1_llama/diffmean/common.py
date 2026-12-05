@@ -2,7 +2,7 @@
 from pathlib import Path
 
 from clas.languages import HIGH
-from clas_style.common import read, sha, write
+from clas.runtime import read, sha, write
 
 ASSETS = read(Path(__file__).with_name('assets.json'))
 METHODS = ('ordinary_diffmean', 'variance_diffmean')

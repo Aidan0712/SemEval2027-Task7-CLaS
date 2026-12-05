@@ -5,7 +5,7 @@ import tarfile
 from urllib.request import urlopen
 
 from clas import languages as L
-from clas_style.common import objsha
+from clas.runtime import objsha
 
 from .common import (ASSETS, HIGH, IDS, MAX_MODEL_LEN, MAX_TOKENS, check,
                      read, resolve_model, sha, verify_inputs, write)

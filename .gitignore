@@ -11,3 +11,7 @@ __pycache__/
 /models/
 /runs/
 /data/
+
+# Local writing and collaboration notes
+/AGENTS.md
+/docs/readme_style.md

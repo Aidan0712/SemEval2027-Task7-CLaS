@@ -1,0 +1,1362 @@
+{
+  "tiny_fixed": {
+    "run_id": "diffmean_tiny_t1_full20_20261204T114131Z",
+    "archive_sha256": "e290a64df7766a94cb2f3f8a10667b79589f5c94c6ef40770cf932f8a68e3341",
+    "inputs": {
+      "summary.json": "995289e2362ec70e3c84f77af36b92fe6ca47f9c3e5ba65ac106d500ce9ba8e1",
+      "config.json": "98423563395191f3c3374396261be37731cc631a4de8c755d0789f298a74a909"
+    },
+    "protocol": [
+      {
+        "model": "CohereLabs/tiny-aya-global",
+        "model_revision": "af89d219b53ed9b13b8a4645f9c8028973510324",
+        "layer": 23,
+        "alpha": 5,
+        "seed": 0,
+        "preprocessing": {
+          "bos": 2,
+          "body_token_cap": 255,
+          "eos": false,
+          "chat_template": false,
+          "pad": false,
+          "sentence_order": "original",
+          "pooling": "FP32 all-real-token sum/count including BOS",
+          "split": "devtest",
+          "sentences_per_language": 1012
+        },
+        "mean_pooling": "token-weighted all real input positions; FP32 sums; full decoder block output",
+        "injection": "all real rows of every prefill/chunk/decode forward",
+        "sampling": {
+          "temperature": 0.0,
+          "seed": 0,
+          "max_tokens": 1024
+        },
+        "versions": {
+          "vllm": "0.10.1",
+          "transformers": "4.55.2",
+          "torch": "2.7.1+cu126"
+        },
+        "chat_template_sha256": "9d2fae0e2dba717ba84940f53412f4cd4f68ebe50a6ba5928e5d956170f44eee",
+        "judge_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "judge_settings": {
+          "thinking": false,
+          "temperature": 0.0,
+          "seed": 0,
+          "max_tokens": 512,
+          "max_model_len": 8192
+        },
+        "judge_batch_size": 32,
+        "lid_sha256": "8ded5749a2ad79ae9ab7c9190c7c8b97ff20d54ad8b9527ffa50107238fc7f6a",
+        "evaluator_sha256": "7595cb1a57d9f21e4cadc6a36750fcd2eb6644b038cbd3bf14d56cc6b5b26d69",
+        "official_commit": "65a43da900bb18a1d078f9c39b19b0a056cf944e",
+        "author_commit": "72ca457d1b24c4c46e8a597dcf4e94214ccbd5cf",
+        "semantic_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "pairs": [
+          [
+            "ar",
+            "de"
+          ],
+          [
+            "ar",
+            "en"
+          ],
+          [
+            "ar",
+            "es"
+          ],
+          [
+            "ar",
+            "fr"
+          ],
+          [
+            "ar",
+            "ja"
+          ],
+          [
+            "ar",
+            "zh"
+          ],
+          [
+            "ar",
+            "ru"
+          ],
+          [
+            "ar",
+            "hi"
+          ],
+          [
+            "ar",
+            "ko"
+          ],
+          [
+            "de",
+            "ar"
+          ],
+          [
+            "de",
+            "en"
+          ],
+          [
+            "de",
+            "es"
+          ],
+          [
+            "de",
+            "fr"
+          ],
+          [
+            "de",
+            "ja"
+          ],
+          [
+            "de",
+            "zh"
+          ],
+          [
+            "de",
+            "ru"
+          ],
+          [
+            "de",
+            "hi"
+          ],
+          [
+            "de",
+            "ko"
+          ],
+          [
+            "en",
+            "ar"
+          ],
+          [
+            "en",
+            "de"
+          ],
+          [
+            "en",
+            "es"
+          ],
+          [
+            "en",
+            "fr"
+          ],
+          [
+            "en",
+            "ja"
+          ],
+          [
+            "en",
+            "zh"
+          ],
+          [
+            "en",
+            "ru"
+          ],
+          [
+            "en",
+            "hi"
+          ],
+          [
+            "en",
+            "ko"
+          ],
+          [
+            "es",
+            "ar"
+          ],
+          [
+            "es",
+            "de"
+          ],
+          [
+            "es",
+            "en"
+          ],
+          [
+            "es",
+            "fr"
+          ],
+          [
+            "es",
+            "ja"
+          ],
+          [
+            "es",
+            "zh"
+          ],
+          [
+            "es",
+            "ru"
+          ],
+          [
+            "es",
+            "hi"
+          ],
+          [
+            "es",
+            "ko"
+          ],
+          [
+            "fr",
+            "ar"
+          ],
+          [
+            "fr",
+            "de"
+          ],
+          [
+            "fr",
+            "en"
+          ],
+          [
+            "fr",
+            "es"
+          ],
+          [
+            "fr",
+            "ja"
+          ],
+          [
+            "fr",
+            "zh"
+          ],
+          [
+            "fr",
+            "ru"
+          ],
+          [
+            "fr",
+            "hi"
+          ],
+          [
+            "fr",
+            "ko"
+          ],
+          [
+            "ja",
+            "ar"
+          ],
+          [
+            "ja",
+            "de"
+          ],
+          [
+            "ja",
+            "en"
+          ],
+          [
+            "ja",
+            "es"
+          ],
+          [
+            "ja",
+            "fr"
+          ],
+          [
+            "ja",
+            "zh"
+          ],
+          [
+            "ja",
+            "ru"
+          ],
+          [
+            "ja",
+            "hi"
+          ],
+          [
+            "ja",
+            "ko"
+          ],
+          [
+            "zh",
+            "ar"
+          ],
+          [
+            "zh",
+            "de"
+          ],
+          [
+            "zh",
+            "en"
+          ],
+          [
+            "zh",
+            "es"
+          ],
+          [
+            "zh",
+            "fr"
+          ],
+          [
+            "zh",
+            "ja"
+          ],
+          [
+            "zh",
+            "ru"
+          ],
+          [
+            "zh",
+            "hi"
+          ],
+          [
+            "zh",
+            "ko"
+          ],
+          [
+            "ru",
+            "ar"
+          ],
+          [
+            "ru",
+            "de"
+          ],
+          [
+            "ru",
+            "en"
+          ],
+          [
+            "ru",
+            "es"
+          ],
+          [
+            "ru",
+            "fr"
+          ],
+          [
+            "ru",
+            "ja"
+          ],
+          [
+            "ru",
+            "zh"
+          ],
+          [
+            "ru",
+            "hi"
+          ],
+          [
+            "ru",
+            "ko"
+          ],
+          [
+            "hi",
+            "ar"
+          ],
+          [
+            "hi",
+            "de"
+          ],
+          [
+            "hi",
+            "en"
+          ],
+          [
+            "hi",
+            "es"
+          ],
+          [
+            "hi",
+            "fr"
+          ],
+          [
+            "hi",
+            "ja"
+          ],
+          [
+            "hi",
+            "zh"
+          ],
+          [
+            "hi",
+            "ru"
+          ],
+          [
+            "hi",
+            "ko"
+          ],
+          [
+            "ko",
+            "ar"
+          ],
+          [
+            "ko",
+            "de"
+          ],
+          [
+            "ko",
+            "en"
+          ],
+          [
+            "ko",
+            "es"
+          ],
+          [
+            "ko",
+            "fr"
+          ],
+          [
+            "ko",
+            "ja"
+          ],
+          [
+            "ko",
+            "zh"
+          ],
+          [
+            "ko",
+            "ru"
+          ],
+          [
+            "ko",
+            "hi"
+          ]
+        ],
+        "llm_kwargs": {
+          "tensor_parallel_size": 1,
+          "dtype": "bfloat16",
+          "seed": 0,
+          "max_model_len": 4096,
+          "gpu_memory_utilization": 0.9,
+          "trust_remote_code": true,
+          "enforce_eager": true,
+          "enable_prefix_caching": false,
+          "enable_chunked_prefill": true,
+          "max_num_seqs": 4,
+          "max_num_batched_tokens": 8192
+        },
+        "engine_environment": {
+          "VLLM_USE_V1": "1",
+          "VLLM_ENABLE_V1_MULTIPROCESSING": "0",
+          "VLLM_ALLOW_INSECURE_SERIALIZATION": "1"
+        },
+        "artifact_hashes": {
+          "data/flores200_dataset.tar.gz": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+          "data/flores_ar.json": "456c8026c859c5c6c48b21179e40634fca0866f96babbb34512debaa3a83670b",
+          "data/flores_de.json": "38124f7622cad20975b3f76f37258f01ad5574b5a70bf6400644eacf9e1623fb",
+          "data/flores_en.json": "4c83654d5fce5ac19db572f9d8230b7c546959f11db759e7d03c0596ada58d83",
+          "data/flores_es.json": "5485dbf6dab1392032c22d52acbf3b69fd8b678920fa78aab72f9a5d603539d8",
+          "data/flores_fr.json": "1adc0458d95a57efe759837ee187ed78af7579836f181b103fb3d74c43f26ab4",
+          "data/flores_hi.json": "8b21140a079d7128f07bb475ae58b0bf95e433c8349ad3756784e99adc688f45",
+          "data/flores_ja.json": "5084d5f14aa8c0fab2b8128e48c007794509bdee9d89d44086971a0ec75913cb",
+          "data/flores_ko.json": "30b11bfc5fc9799ee4c0959b0e5b5be859220766e91a2cb4cd80daa6106d9d52",
+          "data/flores_ru.json": "5cbcaad9f037257572c8aa9bcd0b9c450785ee0e2f87211d4920120e8f4e505c",
+          "data/flores_zh.json": "0a01f282d1901392b70a8a54f418ea0adfccd256ed158042f96bfe51b7e3ec74",
+          "data/questions_ar.json": "076622f0e1f44dadcb6f984ad7011dc8423326fdf1bd607537b507629d42061c",
+          "data/questions_de.json": "ab8389e471588cbae77487e4c970f141cc5f3a5974c2d5f46755c64d8dc59bb6",
+          "data/questions_en.json": "b556c5a7a4ec72b1965b75fc22224c70d616d77a377bff26a345546bcfc93e13",
+          "data/questions_es.json": "21f216ec9407241f853b80f113e6a2fa59f9be4e099cfb1fe58ec38de45191d9",
+          "data/questions_fr.json": "52ef83aefee652878a6da5161968e1c008acdcb38c59092fa32c5e40e3e1d2a2",
+          "data/questions_hi.json": "a16502d9a220dd477e68d171b00f94ed053ea7145c6fe0ee3cdfc21b1fecb3de",
+          "data/questions_ja.json": "f5d5d7f20235d4c79a428961c83d7bd68866f04b6ecddfab46a44c995230f2e4",
+          "data/questions_ko.json": "0d667eb38c244a78b7136f0eca4ddb99389531f55e38a0fa44483d51854b27ca",
+          "data/questions_ru.json": "abb176e5d41655f665e9519c3dfe6fc2ee3e12a8ebc85bf5edfd427700f64710",
+          "data/questions_zh.json": "ed0ce6629bc5ea69bc094d396121b83df43930e9c817e2f82987f37cca8fb5a9"
+        }
+      }
+    ],
+    "effective_stop_ids": [
+      3,
+      6
+    ]
+  },
+  "tiny_ablation": {
+    "run_id": "diffmean_tiny_t1_ablation_20261204T145638Z",
+    "archive_sha256": "8de8ff42a9401103928bfd7a1bdfdf2142d570178699cf13837f4ca1a77cf09f",
+    "inputs": {
+      "comparison.json": "f50300bb081573f42aa77dbc7a84807705c7683e29640866714a933c154c2599",
+      "block17_a5/config.json": "d70d01d0320d90b83d1e29b1b5ab05b6d5a8ab8d4ba3129a27b4e3de23949305",
+      "block23_a10/config.json": "b837cfe06b2603a5ed732f9fc7ece5d8a0c2e000eb0c3ed03c8ed3a97e1e3ebb"
+    },
+    "protocol": [
+      {
+        "model": "CohereLabs/tiny-aya-global",
+        "model_revision": "af89d219b53ed9b13b8a4645f9c8028973510324",
+        "layer": 17,
+        "alpha": 5,
+        "seed": 0,
+        "preprocessing": {
+          "bos": 2,
+          "body_token_cap": 255,
+          "eos": false,
+          "chat_template": false,
+          "pad": false,
+          "sentence_order": "original",
+          "pooling": "FP32 all-real-token sum/count including BOS",
+          "split": "devtest",
+          "sentences_per_language": 1012
+        },
+        "mean_pooling": "token-weighted all real input positions; FP32 sums; full decoder block output",
+        "injection": "all real rows of every prefill/chunk/decode forward",
+        "sampling": {
+          "temperature": 0.0,
+          "seed": 0,
+          "max_tokens": 1024
+        },
+        "versions": {
+          "vllm": "0.10.1",
+          "transformers": "4.55.2",
+          "torch": "2.7.1+cu126"
+        },
+        "chat_template_sha256": "9d2fae0e2dba717ba84940f53412f4cd4f68ebe50a6ba5928e5d956170f44eee",
+        "judge_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "judge_settings": {
+          "thinking": false,
+          "temperature": 0.0,
+          "seed": 0,
+          "max_tokens": 512,
+          "max_model_len": 8192
+        },
+        "judge_batch_size": 32,
+        "lid_sha256": "8ded5749a2ad79ae9ab7c9190c7c8b97ff20d54ad8b9527ffa50107238fc7f6a",
+        "evaluator_sha256": "7595cb1a57d9f21e4cadc6a36750fcd2eb6644b038cbd3bf14d56cc6b5b26d69",
+        "official_commit": "65a43da900bb18a1d078f9c39b19b0a056cf944e",
+        "author_commit": "72ca457d1b24c4c46e8a597dcf4e94214ccbd5cf",
+        "semantic_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "pairs": [
+          [
+            "zh",
+            "en"
+          ],
+          [
+            "en",
+            "ja"
+          ],
+          [
+            "en",
+            "hi"
+          ],
+          [
+            "es",
+            "fr"
+          ]
+        ],
+        "llm_kwargs": {
+          "tensor_parallel_size": 1,
+          "dtype": "bfloat16",
+          "seed": 0,
+          "max_model_len": 4096,
+          "gpu_memory_utilization": 0.9,
+          "trust_remote_code": true,
+          "enforce_eager": true,
+          "enable_prefix_caching": false,
+          "enable_chunked_prefill": true,
+          "max_num_seqs": 4,
+          "max_num_batched_tokens": 8192
+        },
+        "engine_environment": {
+          "VLLM_USE_V1": "1",
+          "VLLM_ENABLE_V1_MULTIPROCESSING": "0",
+          "VLLM_ALLOW_INSECURE_SERIALIZATION": "1"
+        },
+        "artifact_hashes": {}
+      },
+      {
+        "model": "CohereLabs/tiny-aya-global",
+        "model_revision": "af89d219b53ed9b13b8a4645f9c8028973510324",
+        "layer": 23,
+        "alpha": 10,
+        "seed": 0,
+        "preprocessing": {
+          "bos": 2,
+          "body_token_cap": 255,
+          "eos": false,
+          "chat_template": false,
+          "pad": false,
+          "sentence_order": "original",
+          "pooling": "FP32 all-real-token sum/count including BOS",
+          "split": "devtest",
+          "sentences_per_language": 1012
+        },
+        "mean_pooling": "token-weighted all real input positions; FP32 sums; full decoder block output",
+        "injection": "all real rows of every prefill/chunk/decode forward",
+        "sampling": {
+          "temperature": 0.0,
+          "seed": 0,
+          "max_tokens": 1024
+        },
+        "versions": {
+          "vllm": "0.10.1",
+          "transformers": "4.55.2",
+          "torch": "2.7.1+cu126"
+        },
+        "chat_template_sha256": "9d2fae0e2dba717ba84940f53412f4cd4f68ebe50a6ba5928e5d956170f44eee",
+        "judge_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "judge_settings": {
+          "thinking": false,
+          "temperature": 0.0,
+          "seed": 0,
+          "max_tokens": 512,
+          "max_model_len": 8192
+        },
+        "judge_batch_size": 32,
+        "lid_sha256": "8ded5749a2ad79ae9ab7c9190c7c8b97ff20d54ad8b9527ffa50107238fc7f6a",
+        "evaluator_sha256": "7595cb1a57d9f21e4cadc6a36750fcd2eb6644b038cbd3bf14d56cc6b5b26d69",
+        "official_commit": "65a43da900bb18a1d078f9c39b19b0a056cf944e",
+        "author_commit": "72ca457d1b24c4c46e8a597dcf4e94214ccbd5cf",
+        "semantic_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "pairs": [
+          [
+            "zh",
+            "en"
+          ],
+          [
+            "en",
+            "ja"
+          ],
+          [
+            "en",
+            "hi"
+          ],
+          [
+            "es",
+            "fr"
+          ]
+        ],
+        "llm_kwargs": {
+          "tensor_parallel_size": 1,
+          "dtype": "bfloat16",
+          "seed": 0,
+          "max_model_len": 4096,
+          "gpu_memory_utilization": 0.9,
+          "trust_remote_code": true,
+          "enforce_eager": true,
+          "enable_prefix_caching": false,
+          "enable_chunked_prefill": true,
+          "max_num_seqs": 4,
+          "max_num_batched_tokens": 8192
+        },
+        "engine_environment": {
+          "VLLM_USE_V1": "1",
+          "VLLM_ENABLE_V1_MULTIPROCESSING": "0",
+          "VLLM_ALLOW_INSECURE_SERIALIZATION": "1"
+        },
+        "artifact_hashes": {}
+      }
+    ]
+  },
+  "tiny_raw_pilot": {
+    "run_id": "diffmean_tiny_t1_raw_norm_20261204T152911Z",
+    "archive_sha256": "86ca675515eb62bc5ee23fcb7a623c69aa58d5d9f10ed416439a8e903902bc6f",
+    "inputs": {
+      "comparison.json": "7a78d7af69caaa8406d0648a3caef9eec936620d57230501ef61a179d8e6acf7",
+      "block23_raw_norm/config.json": "061a11d988a4d14a240e1919563a8e79e7a6826576b44ab4bb591cf51f8c4296",
+      "reference/config.json": "b837cfe06b2603a5ed732f9fc7ece5d8a0c2e000eb0c3ed03c8ed3a97e1e3ebb"
+    },
+    "protocol": [
+      {
+        "model": "CohereLabs/tiny-aya-global",
+        "model_revision": "af89d219b53ed9b13b8a4645f9c8028973510324",
+        "layer": 23,
+        "alpha": "raw_norm",
+        "seed": 0,
+        "preprocessing": {
+          "bos": 2,
+          "body_token_cap": 255,
+          "eos": false,
+          "chat_template": false,
+          "pad": false,
+          "sentence_order": "original",
+          "pooling": "FP32 all-real-token sum/count including BOS",
+          "split": "devtest",
+          "sentences_per_language": 1012
+        },
+        "mean_pooling": "token-weighted all real input positions; FP32 sums; full decoder block output",
+        "injection": "all real rows of every prefill/chunk/decode forward",
+        "sampling": {
+          "temperature": 0.0,
+          "seed": 0,
+          "max_tokens": 1024
+        },
+        "versions": {
+          "vllm": "0.10.1",
+          "transformers": "4.55.2",
+          "torch": "2.7.1+cu126"
+        },
+        "chat_template_sha256": "9d2fae0e2dba717ba84940f53412f4cd4f68ebe50a6ba5928e5d956170f44eee",
+        "judge_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "judge_settings": {
+          "thinking": false,
+          "temperature": 0.0,
+          "seed": 0,
+          "max_tokens": 512,
+          "max_model_len": 8192
+        },
+        "judge_batch_size": 32,
+        "lid_sha256": "8ded5749a2ad79ae9ab7c9190c7c8b97ff20d54ad8b9527ffa50107238fc7f6a",
+        "evaluator_sha256": "7595cb1a57d9f21e4cadc6a36750fcd2eb6644b038cbd3bf14d56cc6b5b26d69",
+        "official_commit": "65a43da900bb18a1d078f9c39b19b0a056cf944e",
+        "author_commit": "72ca457d1b24c4c46e8a597dcf4e94214ccbd5cf",
+        "semantic_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "pairs": [
+          [
+            "zh",
+            "en"
+          ],
+          [
+            "en",
+            "ja"
+          ],
+          [
+            "en",
+            "hi"
+          ],
+          [
+            "es",
+            "fr"
+          ]
+        ],
+        "llm_kwargs": {
+          "tensor_parallel_size": 1,
+          "dtype": "bfloat16",
+          "seed": 0,
+          "max_model_len": 4096,
+          "gpu_memory_utilization": 0.9,
+          "trust_remote_code": true,
+          "enforce_eager": true,
+          "enable_prefix_caching": false,
+          "enable_chunked_prefill": true,
+          "max_num_seqs": 4,
+          "max_num_batched_tokens": 8192
+        },
+        "engine_environment": {
+          "VLLM_USE_V1": "1",
+          "VLLM_ENABLE_V1_MULTIPROCESSING": "0",
+          "VLLM_ALLOW_INSECURE_SERIALIZATION": "1"
+        },
+        "artifact_hashes": {}
+      },
+      {
+        "model": "CohereLabs/tiny-aya-global",
+        "model_revision": "af89d219b53ed9b13b8a4645f9c8028973510324",
+        "layer": 23,
+        "alpha": 10,
+        "seed": 0,
+        "preprocessing": {
+          "bos": 2,
+          "body_token_cap": 255,
+          "eos": false,
+          "chat_template": false,
+          "pad": false,
+          "sentence_order": "original",
+          "pooling": "FP32 all-real-token sum/count including BOS",
+          "split": "devtest",
+          "sentences_per_language": 1012
+        },
+        "mean_pooling": "token-weighted all real input positions; FP32 sums; full decoder block output",
+        "injection": "all real rows of every prefill/chunk/decode forward",
+        "sampling": {
+          "temperature": 0.0,
+          "seed": 0,
+          "max_tokens": 1024
+        },
+        "versions": {
+          "vllm": "0.10.1",
+          "transformers": "4.55.2",
+          "torch": "2.7.1+cu126"
+        },
+        "chat_template_sha256": "9d2fae0e2dba717ba84940f53412f4cd4f68ebe50a6ba5928e5d956170f44eee",
+        "judge_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "judge_settings": {
+          "thinking": false,
+          "temperature": 0.0,
+          "seed": 0,
+          "max_tokens": 512,
+          "max_model_len": 8192
+        },
+        "judge_batch_size": 32,
+        "lid_sha256": "8ded5749a2ad79ae9ab7c9190c7c8b97ff20d54ad8b9527ffa50107238fc7f6a",
+        "evaluator_sha256": "7595cb1a57d9f21e4cadc6a36750fcd2eb6644b038cbd3bf14d56cc6b5b26d69",
+        "official_commit": "65a43da900bb18a1d078f9c39b19b0a056cf944e",
+        "author_commit": "72ca457d1b24c4c46e8a597dcf4e94214ccbd5cf",
+        "semantic_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "pairs": [
+          [
+            "zh",
+            "en"
+          ],
+          [
+            "en",
+            "ja"
+          ],
+          [
+            "en",
+            "hi"
+          ],
+          [
+            "es",
+            "fr"
+          ]
+        ],
+        "llm_kwargs": {
+          "tensor_parallel_size": 1,
+          "dtype": "bfloat16",
+          "seed": 0,
+          "max_model_len": 4096,
+          "gpu_memory_utilization": 0.9,
+          "trust_remote_code": true,
+          "enforce_eager": true,
+          "enable_prefix_caching": false,
+          "enable_chunked_prefill": true,
+          "max_num_seqs": 4,
+          "max_num_batched_tokens": 8192
+        },
+        "engine_environment": {
+          "VLLM_USE_V1": "1",
+          "VLLM_ENABLE_V1_MULTIPROCESSING": "0",
+          "VLLM_ALLOW_INSECURE_SERIALIZATION": "1"
+        },
+        "artifact_hashes": {}
+      }
+    ]
+  },
+  "tiny_raw": {
+    "run_id": "diffmean_tiny_t1_raw_norm_full20_20261204T161000Z",
+    "archive_sha256": "739eb61353d4a550691ac8fabdaf66aed508b7176b7c86b5efeac12c986bf32c",
+    "inputs": {
+      "comparison.json": "7922e29e40dfa0c6b0152a07dcb18bd033fcf662ed5c2df69aa6190ecff201ae",
+      "config.json": "211a17a4923677c1859c6f64826dd9d83e0d202d84e6bf37c1b0382961095cca"
+    },
+    "protocol": [
+      {
+        "model": "CohereLabs/tiny-aya-global",
+        "model_revision": "af89d219b53ed9b13b8a4645f9c8028973510324",
+        "layer": 23,
+        "alpha": "raw_norm",
+        "seed": 0,
+        "preprocessing": {
+          "bos": 2,
+          "body_token_cap": 255,
+          "eos": false,
+          "chat_template": false,
+          "pad": false,
+          "sentence_order": "original",
+          "pooling": "FP32 all-real-token sum/count including BOS",
+          "split": "devtest",
+          "sentences_per_language": 1012
+        },
+        "mean_pooling": "token-weighted all real input positions; FP32 sums; full decoder block output",
+        "injection": "all real rows of every prefill/chunk/decode forward",
+        "sampling": {
+          "temperature": 0.0,
+          "seed": 0,
+          "max_tokens": 1024
+        },
+        "versions": {
+          "vllm": "0.10.1",
+          "transformers": "4.55.2",
+          "torch": "2.7.1+cu126"
+        },
+        "chat_template_sha256": "9d2fae0e2dba717ba84940f53412f4cd4f68ebe50a6ba5928e5d956170f44eee",
+        "judge_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "judge_settings": {
+          "thinking": false,
+          "temperature": 0.0,
+          "seed": 0,
+          "max_tokens": 512,
+          "max_model_len": 8192
+        },
+        "judge_batch_size": 32,
+        "lid_sha256": "8ded5749a2ad79ae9ab7c9190c7c8b97ff20d54ad8b9527ffa50107238fc7f6a",
+        "evaluator_sha256": "7595cb1a57d9f21e4cadc6a36750fcd2eb6644b038cbd3bf14d56cc6b5b26d69",
+        "official_commit": "65a43da900bb18a1d078f9c39b19b0a056cf944e",
+        "author_commit": "72ca457d1b24c4c46e8a597dcf4e94214ccbd5cf",
+        "semantic_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "pairs": [
+          [
+            "ar",
+            "de"
+          ],
+          [
+            "ar",
+            "en"
+          ],
+          [
+            "ar",
+            "es"
+          ],
+          [
+            "ar",
+            "fr"
+          ],
+          [
+            "ar",
+            "ja"
+          ],
+          [
+            "ar",
+            "zh"
+          ],
+          [
+            "ar",
+            "ru"
+          ],
+          [
+            "ar",
+            "hi"
+          ],
+          [
+            "ar",
+            "ko"
+          ],
+          [
+            "de",
+            "ar"
+          ],
+          [
+            "de",
+            "en"
+          ],
+          [
+            "de",
+            "es"
+          ],
+          [
+            "de",
+            "fr"
+          ],
+          [
+            "de",
+            "ja"
+          ],
+          [
+            "de",
+            "zh"
+          ],
+          [
+            "de",
+            "ru"
+          ],
+          [
+            "de",
+            "hi"
+          ],
+          [
+            "de",
+            "ko"
+          ],
+          [
+            "en",
+            "ar"
+          ],
+          [
+            "en",
+            "de"
+          ],
+          [
+            "en",
+            "es"
+          ],
+          [
+            "en",
+            "fr"
+          ],
+          [
+            "en",
+            "ja"
+          ],
+          [
+            "en",
+            "zh"
+          ],
+          [
+            "en",
+            "ru"
+          ],
+          [
+            "en",
+            "hi"
+          ],
+          [
+            "en",
+            "ko"
+          ],
+          [
+            "es",
+            "ar"
+          ],
+          [
+            "es",
+            "de"
+          ],
+          [
+            "es",
+            "en"
+          ],
+          [
+            "es",
+            "fr"
+          ],
+          [
+            "es",
+            "ja"
+          ],
+          [
+            "es",
+            "zh"
+          ],
+          [
+            "es",
+            "ru"
+          ],
+          [
+            "es",
+            "hi"
+          ],
+          [
+            "es",
+            "ko"
+          ],
+          [
+            "fr",
+            "ar"
+          ],
+          [
+            "fr",
+            "de"
+          ],
+          [
+            "fr",
+            "en"
+          ],
+          [
+            "fr",
+            "es"
+          ],
+          [
+            "fr",
+            "ja"
+          ],
+          [
+            "fr",
+            "zh"
+          ],
+          [
+            "fr",
+            "ru"
+          ],
+          [
+            "fr",
+            "hi"
+          ],
+          [
+            "fr",
+            "ko"
+          ],
+          [
+            "ja",
+            "ar"
+          ],
+          [
+            "ja",
+            "de"
+          ],
+          [
+            "ja",
+            "en"
+          ],
+          [
+            "ja",
+            "es"
+          ],
+          [
+            "ja",
+            "fr"
+          ],
+          [
+            "ja",
+            "zh"
+          ],
+          [
+            "ja",
+            "ru"
+          ],
+          [
+            "ja",
+            "hi"
+          ],
+          [
+            "ja",
+            "ko"
+          ],
+          [
+            "zh",
+            "ar"
+          ],
+          [
+            "zh",
+            "de"
+          ],
+          [
+            "zh",
+            "en"
+          ],
+          [
+            "zh",
+            "es"
+          ],
+          [
+            "zh",
+            "fr"
+          ],
+          [
+            "zh",
+            "ja"
+          ],
+          [
+            "zh",
+            "ru"
+          ],
+          [
+            "zh",
+            "hi"
+          ],
+          [
+            "zh",
+            "ko"
+          ],
+          [
+            "ru",
+            "ar"
+          ],
+          [
+            "ru",
+            "de"
+          ],
+          [
+            "ru",
+            "en"
+          ],
+          [
+            "ru",
+            "es"
+          ],
+          [
+            "ru",
+            "fr"
+          ],
+          [
+            "ru",
+            "ja"
+          ],
+          [
+            "ru",
+            "zh"
+          ],
+          [
+            "ru",
+            "hi"
+          ],
+          [
+            "ru",
+            "ko"
+          ],
+          [
+            "hi",
+            "ar"
+          ],
+          [
+            "hi",
+            "de"
+          ],
+          [
+            "hi",
+            "en"
+          ],
+          [
+            "hi",
+            "es"
+          ],
+          [
+            "hi",
+            "fr"
+          ],
+          [
+            "hi",
+            "ja"
+          ],
+          [
+            "hi",
+            "zh"
+          ],
+          [
+            "hi",
+            "ru"
+          ],
+          [
+            "hi",
+            "ko"
+          ],
+          [
+            "ko",
+            "ar"
+          ],
+          [
+            "ko",
+            "de"
+          ],
+          [
+            "ko",
+            "en"
+          ],
+          [
+            "ko",
+            "es"
+          ],
+          [
+            "ko",
+            "fr"
+          ],
+          [
+            "ko",
+            "ja"
+          ],
+          [
+            "ko",
+            "zh"
+          ],
+          [
+            "ko",
+            "ru"
+          ],
+          [
+            "ko",
+            "hi"
+          ]
+        ],
+        "llm_kwargs": {
+          "tensor_parallel_size": 1,
+          "dtype": "bfloat16",
+          "seed": 0,
+          "max_model_len": 4096,
+          "gpu_memory_utilization": 0.9,
+          "trust_remote_code": true,
+          "enforce_eager": true,
+          "enable_prefix_caching": false,
+          "enable_chunked_prefill": true,
+          "max_num_seqs": 4,
+          "max_num_batched_tokens": 8192
+        },
+        "engine_environment": {
+          "VLLM_USE_V1": "1",
+          "VLLM_ENABLE_V1_MULTIPROCESSING": "0",
+          "VLLM_ALLOW_INSECURE_SERIALIZATION": "1"
+        },
+        "artifact_hashes": {
+          "data/flores200_dataset.tar.gz": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+          "data/flores_ar.json": "456c8026c859c5c6c48b21179e40634fca0866f96babbb34512debaa3a83670b",
+          "data/flores_de.json": "38124f7622cad20975b3f76f37258f01ad5574b5a70bf6400644eacf9e1623fb",
+          "data/flores_en.json": "4c83654d5fce5ac19db572f9d8230b7c546959f11db759e7d03c0596ada58d83",
+          "data/flores_es.json": "5485dbf6dab1392032c22d52acbf3b69fd8b678920fa78aab72f9a5d603539d8",
+          "data/flores_fr.json": "1adc0458d95a57efe759837ee187ed78af7579836f181b103fb3d74c43f26ab4",
+          "data/flores_hi.json": "8b21140a079d7128f07bb475ae58b0bf95e433c8349ad3756784e99adc688f45",
+          "data/flores_ja.json": "5084d5f14aa8c0fab2b8128e48c007794509bdee9d89d44086971a0ec75913cb",
+          "data/flores_ko.json": "30b11bfc5fc9799ee4c0959b0e5b5be859220766e91a2cb4cd80daa6106d9d52",
+          "data/flores_ru.json": "5cbcaad9f037257572c8aa9bcd0b9c450785ee0e2f87211d4920120e8f4e505c",
+          "data/flores_zh.json": "0a01f282d1901392b70a8a54f418ea0adfccd256ed158042f96bfe51b7e3ec74",
+          "data/questions_ar.json": "076622f0e1f44dadcb6f984ad7011dc8423326fdf1bd607537b507629d42061c",
+          "data/questions_de.json": "ab8389e471588cbae77487e4c970f141cc5f3a5974c2d5f46755c64d8dc59bb6",
+          "data/questions_en.json": "b556c5a7a4ec72b1965b75fc22224c70d616d77a377bff26a345546bcfc93e13",
+          "data/questions_es.json": "21f216ec9407241f853b80f113e6a2fa59f9be4e099cfb1fe58ec38de45191d9",
+          "data/questions_fr.json": "52ef83aefee652878a6da5161968e1c008acdcb38c59092fa32c5e40e3e1d2a2",
+          "data/questions_hi.json": "a16502d9a220dd477e68d171b00f94ed053ea7145c6fe0ee3cdfc21b1fecb3de",
+          "data/questions_ja.json": "f5d5d7f20235d4c79a428961c83d7bd68866f04b6ecddfab46a44c995230f2e4",
+          "data/questions_ko.json": "0d667eb38c244a78b7136f0eca4ddb99389531f55e38a0fa44483d51854b27ca",
+          "data/questions_ru.json": "abb176e5d41655f665e9519c3dfe6fc2ee3e12a8ebc85bf5edfd427700f64710",
+          "data/questions_zh.json": "ed0ce6629bc5ea69bc094d396121b83df43930e9c817e2f82987f37cca8fb5a9"
+        }
+      }
+    ],
+    "effective_stop_ids": [
+      3,
+      6
+    ]
+  }
+}

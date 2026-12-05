@@ -1,5 +1,5 @@
 import collections,re
-from t1_full20.common import *
+from track1_llama.baseline.common import *
 def metrics(rows):
     values={d:[r['scores'][d]['value'] for r in rows] for d in ['lfs','or','lq']}
     valid={d:[x for x in vs if x is not None] for d,vs in values.items()}
@@ -17,7 +17,7 @@ def flags(r):
         'target_script':native,'warning':'Script/repetition flags require manual review; names and code may be legitimate'}
 def main(root):
     cfg=verify(root)
-    from t1_full20 import evaluator as E
+    from track1_llama.baseline import evaluator as E
     baseline=[];new=[];missing=[];anomalies=[]
     for r in read(root/'reference/baseline_index.json'):
         f=root/'baseline_files'/r['generation_path'];assert sha(f)==r['generation_file_sha256']

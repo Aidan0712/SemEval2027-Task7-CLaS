@@ -1,4 +1,4 @@
-from clas_style.common import *
+from clas.runtime import *
 import time
 
 def write(p,value):

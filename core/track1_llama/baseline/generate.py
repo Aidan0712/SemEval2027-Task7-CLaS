@@ -12,7 +12,7 @@ def main(root,acceptance=False):
     existing=committed_pairs(root,cfg,acceptance)
     import torch,vllm,transformers
     from vllm import LLM,SamplingParams
-    from clas_style.adapter import install,remove,memory,snapshot
+    from track1_llama.adapter import install,remove,memory,snapshot
     assert vllm.__version__=='0.10.1' and transformers.__version__=='4.55.2'
     assert sha(root/'directions/zh_to_en.pt')==read(root/'reference/vectors_directions.json')['entries']['zh_to_en']['sha256']
     torch.manual_seed(0);torch.backends.cuda.matmul.allow_tf32=False

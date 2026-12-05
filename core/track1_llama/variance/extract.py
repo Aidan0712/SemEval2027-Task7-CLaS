@@ -1,5 +1,5 @@
 import os,time
-from t1_full20.common import *
+from track1_llama.baseline.common import *
 def main(root):
     cfg=verify(root)
     import torch,transformers

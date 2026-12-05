@@ -1,8 +1,8 @@
 """Score each condition with the frozen fastText and Qwen judging prompts."""
 from clas import languages as L
-from t1_full20 import evaluator as E
-from t1_supplement.parser import parse_explicit
-from t1_supplement.postparse import parse as parse_comma
+from track1_llama.baseline import evaluator as E
+from track1_llama.score_recovery.parser import parse_explicit
+from track1_llama.score_recovery.postparse import parse as parse_comma
 
 from .common import (ASSETS, IDS, JUDGE_CONTEXT, JUDGE_TOKENS, METHODS, PAIRS, SEED,
                      check, read, resolve_model, sha, write)

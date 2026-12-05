@@ -3,7 +3,7 @@ import csv
 from collections import Counter
 from statistics import mean
 
-from clas_style.common import harmonic
+from clas.runtime import harmonic
 
 from .common import METHODS, PAIRS, check, write
 from .generate import read_pair

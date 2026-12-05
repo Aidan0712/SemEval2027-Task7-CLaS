@@ -1,5 +1,5 @@
 """Generate all 20 answers in each of the 90 directions for each method."""
-from clas_style.common import objsha
+from clas.runtime import objsha
 
 from .common import (ALPHA, ASSETS, IDS, LAYER, MAX_MODEL_LEN, MAX_TOKENS, METHODS,
                      PAIRS, SEED, check, read, sha, verify_inputs, write)
@@ -23,7 +23,7 @@ def run(root, _args):
 
     import torch
     from vllm import LLM, SamplingParams
-    from clas_style.adapter import install, remove
+    from track1_llama.adapter import install, remove
 
     torch.manual_seed(SEED)
     torch.backends.cuda.matmul.allow_tf32 = False

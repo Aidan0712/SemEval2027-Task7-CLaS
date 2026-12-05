@@ -1,5 +1,5 @@
 import time
-from t1_full20.common import *
+from track1_llama.baseline.common import *
 
 def main(root,acceptance=False):
     cfg=verify(root)
@@ -14,7 +14,7 @@ def main(root,acceptance=False):
     existing=committed_pairs(root,cfg,acceptance)
     import torch,vllm,transformers
     from vllm import LLM,SamplingParams
-    from clas_style.adapter import install,remove,memory,snapshot
+    from track1_llama.adapter import install,remove,memory,snapshot
     assert vllm.__version__=='0.10.1' and transformers.__version__=='4.55.2'
     assert sha(root/'directions/en_to_ar.pt')==read(root/'derived_hashes.json')['directions/en_to_ar.pt']
     torch.manual_seed(0);torch.backends.cuda.matmul.allow_tf32=False

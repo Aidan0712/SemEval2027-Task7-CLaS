@@ -27,11 +27,11 @@ def main():
         os.environ.update(ENGINE_ENV)
         os.environ.setdefault('OMP_NUM_THREADS', '4')
         os.environ.setdefault('TOKENIZERS_PARALLELISM', 'false')
-        importlib.import_module(f't1_diffmean.{args.stage}').run(root, args)
+        importlib.import_module(f'{__package__}.{args.stage}').run(root, args)
         return
     for stage in STAGES:
         print(f'== {stage} ==', flush=True)
-        subprocess.run([sys.executable, '-m', 't1_diffmean', *sys.argv[1:], '--stage', stage], check=True)
+        subprocess.run([sys.executable, '-m', __package__, *sys.argv[1:], '--stage', stage], check=True)
 
 
 if __name__ == '__main__':
