@@ -1,4 +1,4 @@
-"""Prepare all ten FLORES corpora and aligned CLaS-Bench questions."""
+"""Prepare the required FLORES corpora and aligned CLaS-Bench questions."""
 import hashlib
 import shutil
 import tarfile
@@ -7,17 +7,17 @@ from urllib.request import urlopen
 from clas import languages as L
 from clas.runtime import objsha
 
-from .common import (ASSETS, HIGH, IDS, MAX_MODEL_LEN, MAX_TOKENS, check,
+from .common import (ASSETS, IDS, MAX_MODEL_LEN, MAX_TOKENS, check,
                      resolve_model, sha, verify_inputs, write)
 
 FLORES_URL = 'https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz'
 CLAS_DATASET = 'DGurgurov/CLaS-Bench'
 
 
-def read_flores(archive):
+def read_flores(archive, languages):
     check(sha(archive) == ASSETS['flores_archive_sha256'], 'FLORES-200 archive checksum mismatch')
     with tarfile.open(archive, 'r:gz') as tf:
-        for lang in HIGH:
+        for lang in languages:
             code = L.get(lang).flores
             suffix = f'/devtest/{code}.devtest'
             matches = [m for m in tf.getmembers() if m.isfile() and m.name.endswith(suffix)]
@@ -29,8 +29,8 @@ def read_flores(archive):
 
 
 def align_questions(rows):
-    languages = {alias: lang for lang in HIGH for alias in L.clas_codes(lang)}
-    groups = {lang: {} for lang in HIGH}
+    languages = {alias: lang for lang in L.HIGH for alias in L.clas_codes(lang)}
+    groups = {lang: {} for lang in L.HIGH}
     for row in rows:
         lang = languages.get(row['language_code'])
         if lang is None:
@@ -80,7 +80,7 @@ def run(root, args, experiment):
         check(sha(tmp) == ASSETS['flores_archive_sha256'], 'Downloaded FLORES-200 archive checksum mismatch')
         tmp.replace(archive)
     files = {}
-    for lang, texts in read_flores(archive):
+    for lang, texts in read_flores(archive, experiment.languages):
         encoded = []
         for text in texts:
             body = tok.encode(text, add_special_tokens=False)

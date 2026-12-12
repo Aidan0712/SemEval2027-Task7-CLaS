@@ -5,7 +5,7 @@ from statistics import mean
 
 from clas.runtime import harmonic
 
-from .common import PAIRS, check, write
+from .common import check, write
 from .generate import read_pair
 from .score import read_scores
 
@@ -28,27 +28,33 @@ def pair_metrics(rows, scores):
     result['hits'] = sum(s['lfs'] == 1 for s in scores)
     result['length_limit'] = sum(r['finish_reason'] == 'length' for r in rows)
     result['empty'] = sum(not r['output'].strip() for r in rows)
-    repeat_count = 0
-    for row in rows:
+    repeat_count = passed = 0
+    for row, score in zip(rows, scores):
         ids = row['output_token_ids']
         grams = Counter(tuple(ids[i:i + 16]) for i in range(len(ids) - 15))
-        repeat_count += max(grams.values(), default=0) >= 3
+        repeated = max(grams.values(), default=0) >= 3
+        repeat_count += repeated
+        passed += (score['lfs'] == 1 and score['or'] == 2 and bool(row['output'].strip())
+                   and not repeated and row['finish_reason'] != 'length')
     result['repetition'] = repeat_count
+    result['answer_check_passed'] = passed
+    result['answer_check_pass_rate'] = passed / result['n']
     return result
 
 
 def macro(rows):
     out = {d: mean(r[d] for r in rows) for d in DIMS}
     out['lss'] = harmonic(*(out[d] for d in DIMS))
-    for key in ('hits', 'n', *FLAGS, *(f'{d}_valid' for d in DIMS)):
+    for key in ('hits', 'n', 'answer_check_passed', *FLAGS, *(f'{d}_valid' for d in DIMS)):
         out[key] = sum(r[key] for r in rows)
+    out['answer_check_pass_rate'] = out['answer_check_passed'] / out['n']
     return out
 
 
 def run(root, _args, experiment):
     methods = [case.name for case in experiment.conditions]
     rows = []
-    for source, target in PAIRS:
+    for source, target in experiment.pairs:
         for method in methods:
             answers = read_pair(root, experiment, method, source, target)
             scores = read_scores(root, method, source, target)
@@ -61,7 +67,7 @@ def run(root, _args, experiment):
         writer.writeheader()
         writer.writerows(rows)
     tmp.replace(root / 'per_pair.csv')
-    write(root / 'summary.json', {'pairs_per_method': len(PAIRS), 'metrics': summary,
+    write(root / 'summary.json', {'pairs_per_method': len(experiment.pairs), 'metrics': summary,
                                   'missing_scores': missing,
                                   'complete': not any(v for dims in missing.values() for v in dims.values())})
     if any(v for dims in missing.values() for v in dims.values()):

@@ -1,13 +1,12 @@
-"""Frozen data and runtime settings shared by Track 1 experiments."""
+"""Frozen data and runtime settings for the shared experiment pipeline."""
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Callable
 
-from clas.languages import HIGH
+from clas.languages import pairs
 from clas.runtime import read, sha, write
 
 ASSETS = read(Path(__file__).with_name('assets.json'))
-PAIRS = tuple((source, target) for source in HIGH for target in HIGH if source != target)
 IDS = tuple(range(1, 21))
 SEED = 0
 MAX_MODEL_LEN, MAX_TOKENS = 4096, 1024
@@ -81,12 +80,24 @@ class Experiment:
     name: str
     model: Model
     conditions: tuple[Condition, ...]
+    track: str = 't1'
+
+    @property
+    def pairs(self):
+        return tuple(pairs(self.track))
+
+    @property
+    def languages(self):
+        return tuple(dict.fromkeys(lang for pair in self.pairs for lang in pair))
 
     def protocol(self):
         model = asdict(self.model)
         model['stop_ids'] = list(model['stop_ids'])
-        return {'experiment': self.name, 'model': model, 'assets': ASSETS,
-                'conditions': [case.protocol() for case in self.conditions]}
+        protocol = {'experiment': self.name, 'model': model, 'assets': ASSETS,
+                    'conditions': [case.protocol() for case in self.conditions]}
+        if self.track != 't1':
+            protocol.update(track=self.track, pairs=[list(pair) for pair in self.pairs])
+        return protocol
 
 
 def verify_inputs(root, experiment):

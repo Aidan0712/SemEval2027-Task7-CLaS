@@ -4,7 +4,7 @@ from math import isclose
 
 from clas.runtime import objsha
 
-from .common import IDS, MAX_MODEL_LEN, MAX_TOKENS, PAIRS, SEED, check, read, sha, verify_inputs, write
+from .common import IDS, MAX_MODEL_LEN, MAX_TOKENS, SEED, check, read, sha, verify_inputs, write
 from .extract import verify_vectors
 
 
@@ -35,42 +35,48 @@ def run(root, _args, experiment):
     stop_check.update_from_generation_config(model.llm_engine.processor.generation_config_fields, tok.eos_token_id)
     check(tuple(sorted(stop_check.all_stop_token_ids)) == spec.stop_ids, 'Unexpected stop tokens')
 
-    for case in experiment.conditions:
-        for source, target in PAIRS:
-            pair = f'{source}_to_{target}'
-            vector = f'vectors/{case.name}/{pair}.pt'
-            path = root / vector
-            saved = torch.load(path, map_location='cpu', weights_only=True)
-            alpha = case.alpha(saved)
-            questions = read(root / f'data/questions_{source}.json')
-            messages = [[{'role': 'user', 'content': row['question']}] for row in questions]
-            model.collective_rpc(adapter.install, args=(case.block, str(path), alpha, False))
-            try:
-                outputs = model.chat(messages, sampling_params=sampling, use_tqdm=False)
-            finally:
-                report = model.collective_rpc(adapter.remove)[0]
-            check(report['hooks_removed'] and not report['pending'], f'Hook removal failed: {pair}')
-            check(report['evidence'] and all(row[spec.evidence_key] for row in report['evidence']),
-                  f'Next layer did not receive the expected intervention: {pair}')
-            if spec.model_type == 'cohere2':
-                check(report['layer'] == case.block and report['alpha'] == alpha
-                      and report['vector_sha256'] == vectors['files'][vector]
-                      and all(isclose(row['delta_norm'], alpha, rel_tol=.004) for row in report['evidence']),
-                      f'Unexpected Tiny hook parameters: {pair}')
-            check(len(outputs) == len(IDS), f'Incomplete generation: {pair}')
-            rows = []
-            for question, out in zip(questions, outputs):
-                answer = out.outputs[0]
-                tokens = list(answer.token_ids)
-                check(list(out.prompt_token_ids) == question['prompt_token_ids'], f'Prompt mismatch: {pair}')
-                check(len(tokens) <= MAX_TOKENS and report['per_request_real_rows'][out.request_id]
-                      == len(out.prompt_token_ids) + len(tokens) - 1, f'Unexpected hook coverage: {pair}')
-                rows.append({**question, 'output': answer.text, 'output_token_ids': tokens,
-                             'finish_reason': answer.finish_reason})
-            write(root / f'generation/{case.name}/{pair}.json',
-                  {'method': case.name, 'pair': pair, 'block': case.block, 'alpha': alpha,
-                   'vector_sha256': vectors['files'][vector], 'rows': rows})
-            print(f'{case.name} {pair}: {len(rows)} answers', flush=True)
+    if experiment.track == 't2':
+        # Compare conditions on the same pair consecutively, as in the Track 2 runs.
+        schedule = ((case, source, target) for source, target in experiment.pairs
+                    for case in experiment.conditions)
+    else:
+        schedule = ((case, source, target) for case in experiment.conditions
+                    for source, target in experiment.pairs)
+    for case, source, target in schedule:
+        pair = f'{source}_to_{target}'
+        vector = f'vectors/{case.name}/{pair}.pt'
+        path = root / vector
+        saved = torch.load(path, map_location='cpu', weights_only=True)
+        alpha = case.alpha(saved)
+        questions = read(root / f'data/questions_{source}.json')
+        messages = [[{'role': 'user', 'content': row['question']}] for row in questions]
+        model.collective_rpc(adapter.install, args=(case.block, str(path), alpha, False))
+        try:
+            outputs = model.chat(messages, sampling_params=sampling, use_tqdm=False)
+        finally:
+            report = model.collective_rpc(adapter.remove)[0]
+        check(report['hooks_removed'] and not report['pending'], f'Hook removal failed: {pair}')
+        check(report['evidence'] and all(row[spec.evidence_key] for row in report['evidence']),
+              f'Next layer did not receive the expected intervention: {pair}')
+        if spec.model_type == 'cohere2':
+            check(report['layer'] == case.block and report['alpha'] == alpha
+                  and report['vector_sha256'] == vectors['files'][vector]
+                  and all(isclose(row['delta_norm'], alpha, rel_tol=.004) for row in report['evidence']),
+                  f'Unexpected Tiny hook parameters: {pair}')
+        check(len(outputs) == len(IDS), f'Incomplete generation: {pair}')
+        rows = []
+        for question, out in zip(questions, outputs):
+            answer = out.outputs[0]
+            tokens = list(answer.token_ids)
+            check(list(out.prompt_token_ids) == question['prompt_token_ids'], f'Prompt mismatch: {pair}')
+            check(len(tokens) <= MAX_TOKENS and report['per_request_real_rows'][out.request_id]
+                  == len(out.prompt_token_ids) + len(tokens) - 1, f'Unexpected hook coverage: {pair}')
+            rows.append({**question, 'output': answer.text, 'output_token_ids': tokens,
+                         'finish_reason': answer.finish_reason})
+        write(root / f'generation/{case.name}/{pair}.json',
+              {'method': case.name, 'pair': pair, 'block': case.block, 'alpha': alpha,
+               'vector_sha256': vectors['files'][vector], 'rows': rows})
+        print(f'{case.name} {pair}: {len(rows)} answers', flush=True)
 
 
 def read_pair(root, experiment, method, source, target):

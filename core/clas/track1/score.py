@@ -5,7 +5,7 @@ from clas import languages as L
 from clas.runtime import EVALUATOR_SHA
 
 from . import evaluator as E
-from .common import ASSETS, IDS, JUDGE_CONTEXT, JUDGE_TOKENS, PAIRS, SEED, check, read, resolve_model, sha, write
+from .common import ASSETS, IDS, JUDGE_CONTEXT, JUDGE_TOKENS, SEED, check, read, resolve_model, sha, write
 from .generate import read_pair
 from .rating_parser import parse_comma, parse_explicit, recover_attempts
 
@@ -32,7 +32,7 @@ def repaired_messages(messages):
 
 def run(root, args, experiment):
     check(sha(Path(E.__file__)) == EVALUATOR_SHA, 'Frozen evaluator has changed')
-    answers = {case.name: [(s, t, read_pair(root, experiment, case.name, s, t)) for s, t in PAIRS]
+    answers = {case.name: [(s, t, read_pair(root, experiment, case.name, s, t)) for s, t in experiment.pairs]
                for case in experiment.conditions}
     import fasttext
     from huggingface_hub import hf_hub_download
@@ -97,7 +97,7 @@ def rate_jobs(jobs, batch_judge, protocol):
     for (row, dim, msg), (raw, finish) in zip(jobs, first):
         row['judge_raw'][dim] = [raw]
         row[dim] = E.parse_rating(raw)
-        if protocol == 'llama' and row[dim] is None:
+        if protocol in ('llama', 'track2') and row[dim] is None:
             row[dim] = parse_explicit(raw)['value']
         if row[dim] is None:
             retry.append((row, dim, msg, raw, finish))
@@ -124,6 +124,6 @@ def rate_jobs(jobs, batch_judge, protocol):
         for (row, dim, _), (raw, _) in zip(repair, recovered):
             row['judge_raw'][dim].append(raw)
             parsed = parse_explicit(raw)
-            if protocol == 'llama' and parsed['value'] is None:
+            if protocol in ('llama', 'track2') and parsed['value'] is None:
                 parsed = parse_comma(raw) or parsed
             row[dim] = parsed['value']
