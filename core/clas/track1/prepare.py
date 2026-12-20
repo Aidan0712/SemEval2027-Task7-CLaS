@@ -7,7 +7,7 @@ from urllib.request import urlopen
 from clas import languages as L
 from clas.runtime import objsha
 
-from .common import (ASSETS, IDS, MAX_MODEL_LEN, MAX_TOKENS, check,
+from .common import (ASSETS, MAX_MODEL_LEN, MAX_TOKENS, check,
                      resolve_model, sha, verify_inputs, write)
 
 FLORES_URL = 'https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz'
@@ -28,9 +28,12 @@ def read_flores(archive, languages):
             yield lang, texts
 
 
-def align_questions(rows):
-    languages = {alias: lang for lang in L.HIGH for alias in L.clas_codes(lang)}
-    groups = {lang: {} for lang in L.HIGH}
+def align_questions(rows, experiment):
+    hashes = experiment.question_hashes
+    ids = experiment.question_ids
+    sources = dict.fromkeys(source for source, _ in experiment.pairs)
+    languages = {alias: lang for lang in sources for alias in L.clas_codes(lang)}
+    groups = {lang: {} for lang in sources}
     for row in rows:
         lang = languages.get(row['language_code'])
         if lang is None:
@@ -41,10 +44,10 @@ def align_questions(rows):
         previous = groups[lang].setdefault(i, saved)
         check(saved == previous, f'Conflicting questions for {lang}, semantic ID {i}')
     for lang, rows in groups.items():
-        check(all(i in rows for i in IDS), f'Missing semantic IDs for {lang}')
-        selected = [rows[i] for i in IDS]
+        check(all(i in rows for i in ids), f'Missing semantic IDs for {lang}')
+        selected = [rows[i] for i in ids]
         digest = hashlib.sha256('\n'.join(r['question'] for r in selected).encode()).hexdigest()
-        check(digest == ASSETS['question_hashes'][lang], f'Question text differs from experiment: {lang}')
+        check(digest == hashes[lang], f'Question text differs from experiment: {lang}')
         yield lang, selected
 
 
@@ -89,7 +92,7 @@ def run(root, args, experiment):
         name = f'data/flores_{lang}.json'
         write(root / name, encoded)
         files[name] = sha(root / name)
-    for lang, rows in align_questions(load_questions(args.questions_arrow)):
+    for lang, rows in align_questions(load_questions(args.questions_arrow), experiment):
         for row in rows:
             msg = [{'role': 'user', 'content': row['question']}]
             row['prompt_token_ids'] = tok.apply_chat_template(msg, tokenize=True, add_generation_prompt=True)

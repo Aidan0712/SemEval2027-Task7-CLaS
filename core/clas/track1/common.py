@@ -3,7 +3,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Callable
 
-from clas.languages import pairs
+from clas.languages import T3_TARGETS, pairs
 from clas.runtime import read, sha, write
 
 ASSETS = read(Path(__file__).with_name('assets.json'))
@@ -81,14 +81,27 @@ class Experiment:
     model: Model
     conditions: tuple[Condition, ...]
     track: str = 't1'
+    generation_batch_size: int = 20
 
     @property
     def pairs(self):
+        if self.track == 't3':
+            return tuple(pair for target in sorted(T3_TARGETS) for pair in pairs(self.track, target))
         return tuple(pairs(self.track))
 
     @property
     def languages(self):
         return tuple(dict.fromkeys(lang for pair in self.pairs for lang in pair))
+
+    @property
+    def question_ids(self):
+        return tuple(range(1, 71)) if self.track == 't3' else IDS
+
+    @property
+    def question_hashes(self):
+        if self.track == 't3':
+            return read(Path(__file__).with_name('track3_questions.json'))
+        return ASSETS['question_hashes']
 
     def protocol(self):
         model = asdict(self.model)
@@ -97,6 +110,9 @@ class Experiment:
                     'conditions': [case.protocol() for case in self.conditions]}
         if self.track != 't1':
             protocol.update(track=self.track, pairs=[list(pair) for pair in self.pairs])
+        if self.track == 't3':
+            protocol.update(question_ids=list(self.question_ids), question_hashes=self.question_hashes,
+                            generation_batch_size=self.generation_batch_size)
         return protocol
 
 

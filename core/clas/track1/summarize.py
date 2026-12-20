@@ -57,7 +57,7 @@ def run(root, _args, experiment):
     for source, target in experiment.pairs:
         for method in methods:
             answers = read_pair(root, experiment, method, source, target)
-            scores = read_scores(root, method, source, target)
+            scores = read_scores(root, experiment, method, source, target)
             rows.append({'pair': f'{source}_to_{target}', 'method': method, **pair_metrics(answers, scores)})
     summary = {m: macro([r for r in rows if r['method'] == m]) for m in methods}
     missing = {m: {d: s['n'] - s[f'{d}_valid'] for d in DIMS} for m, s in summary.items()}
@@ -67,8 +67,15 @@ def run(root, _args, experiment):
         writer.writeheader()
         writer.writerows(rows)
     tmp.replace(root / 'per_pair.csv')
-    write(root / 'summary.json', {'pairs_per_method': len(experiment.pairs), 'metrics': summary,
-                                  'missing_scores': missing,
-                                  'complete': not any(v for dims in missing.values() for v in dims.values())})
+    report = {'pairs_per_method': len(experiment.pairs), 'metrics': summary, 'missing_scores': missing,
+              'complete': not any(v for dims in missing.values() for v in dims.values())}
+    if experiment.track == 't3':
+        targets = sorted({target for _, target in experiment.pairs})
+        report['metrics_by_target'] = {
+            target: {m: macro([r for r in rows if r['method'] == m and r['pair'].endswith(f'_to_{target}')])
+                     for m in methods}
+            for target in targets
+        }
+    write(root / 'summary.json', report)
     if any(v for dims in missing.values() for v in dims.values()):
         print(f'Unparsed ratings excluded from their denominators: {missing}', flush=True)
